@@ -11,10 +11,14 @@ app = FastAPI(
 )
 
 # Set up CORS middleware for the React frontend
-# Allow all origins in development, restrict in production
+# Get allowed origins from environment variable
+allowed_origins = [settings.FRONTEND_URL]
+if settings.FRONTEND_URL != "http://localhost:5173":
+    allowed_origins.append("http://localhost:5173")  # Allow local dev
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allow all origins for development
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
