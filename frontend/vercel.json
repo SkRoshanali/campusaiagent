@@ -4,6 +4,13 @@
   "env": {
     "VITE_API_URL": "@VITE_API_URL"
   },
+  "routes": [
+    {
+      "src": "/(?!api).*",
+      "dest": "/index.html",
+      "status": 200
+    }
+  ],
   "headers": [
     {
       "source": "/api/:path*",
