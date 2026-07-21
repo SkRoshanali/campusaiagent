@@ -1,0 +1,90 @@
+.problem-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s;
+}
+
+.problem-item:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.problem-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+}
+
+.status-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #d1d5db;
+  transition: color 0.2s;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.status-btn:hover {
+  color: #667eea;
+}
+
+.status-icon.completed {
+  color: #10b981 !important;
+}
+
+.status-icon.in-progress {
+  color: #f59e0b !important;
+}
+
+.problem-details {
+  flex: 1;
+}
+
+.problem-details h4 {
+  font-size: 16px;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.problem-meta {
+  display: flex;
+  gap: 15px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.difficulty {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 11px;
+}
+
+.difficulty-easy {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.difficulty-medium {
+  background: #fed7aa;
+  color: #92400e;
+}
+
+.difficulty-hard {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.time-estimate {
+  color: #6b7280;
+}

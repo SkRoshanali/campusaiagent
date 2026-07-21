@@ -1,0 +1,75 @@
+.roadmap-topic {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.topic-header {
+  width: 100%;
+  padding: 20px;
+  background: #f9fafb;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  transition: background 0.2s;
+}
+
+.topic-header:hover {
+  background: #f3f4f6;
+}
+
+.topic-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+  text-align: left;
+}
+
+.toggle-icon {
+  display: flex;
+  align-items: center;
+  color: #667eea;
+  transition: transform 0.2s;
+}
+
+.toggle-icon.expanded {
+  transform: rotate(0deg);
+}
+
+.topic-details {
+  flex: 1;
+}
+
+.topic-details h3 {
+  font-size: 18px;
+  color: #1f2937;
+  margin-bottom: 5px;
+}
+
+.progress-ring {
+  display: inline-block;
+  background: #667eea;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.topic-progress {
+  width: 150px;
+  height: 6px;
+}
+
+.problems-list {
+  padding: 10px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

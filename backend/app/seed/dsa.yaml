@@ -1,0 +1,52 @@
+course: dsa
+name: "Data Structures & Algorithms"
+description: "Master the foundational data structures and algorithms required for software engineering interviews."
+icon_url: "https://cdn.iconscout.com/icon/free/png-256/python-3521655-2945099.png" # Example icon
+topics:
+  - slug: arrays-strings
+    name: "Arrays & Strings"
+    order: 1
+    problems:
+      - title: "Two Sum"
+        difficulty: easy
+        url: "https://leetcode.com/problems/two-sum/"
+        tags: [array, hashmap]
+        estimated_minutes: 15
+      - title: "Longest Substring Without Repeating Characters"
+        difficulty: medium
+        url: "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+        tags: [sliding-window, string]
+        estimated_minutes: 25
+      - title: "Valid Palindrome"
+        difficulty: easy
+        url: "https://leetcode.com/problems/valid-palindrome/"
+        tags: [two-pointers, string]
+        estimated_minutes: 15
+  - slug: linked-lists
+    name: "Linked Lists"
+    order: 2
+    problems:
+      - title: "Reverse Linked List"
+        difficulty: easy
+        url: "https://leetcode.com/problems/reverse-linked-list/"
+        tags: [linked-list, recursion]
+        estimated_minutes: 15
+      - title: "Merge Two Sorted Lists"
+        difficulty: easy
+        url: "https://leetcode.com/problems/merge-two-sorted-lists/"
+        tags: [linked-list, two-pointers]
+        estimated_minutes: 20
+  - slug: trees
+    name: "Trees"
+    order: 6
+    problems:
+      - title: "Binary Tree Inorder Traversal"
+        difficulty: easy
+        url: "https://leetcode.com/problems/binary-tree-inorder-traversal/"
+        tags: [tree, dfs]
+        estimated_minutes: 15
+      - title: "Lowest Common Ancestor of a Binary Tree"
+        difficulty: medium
+        url: "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/"
+        tags: [tree, recursion]
+        estimated_minutes: 30

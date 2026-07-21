@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: codepath_db
+    environment:
+      POSTGRES_USER: codepath_user
+      POSTGRES_PASSWORD: codepath_password
+      POSTGRES_DB: codepath_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codepath_user -d codepath_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - codepath_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: codepath_backend
+    ports:
+      - "8000:8000"
+    environment:
+      PROJECT_NAME: CodePath
+      DATABASE_URL: postgresql://codepath_user:codepath_password@postgres:5432/codepath_db
+      SECRET_KEY: ${SECRET_KEY:-9a62be11d61536b306b3bc4f7943d2c88d8b945d8b74681f251c6c8e31a196b2}
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 60
+      REFRESH_TOKEN_EXPIRE_MINUTES: 10080
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      CHAT_RATE_LIMIT: 15
+      NUDGE_PROBLEM_INTERVAL: 10
+      INACTIVITY_DAYS_LIMIT: 5
+      FRONTEND_URL: http://localhost:5173
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - codepath_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: codepath_frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:8000/api/v1
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: npm run dev -- --host
+    networks:
+      - codepath_network
+
+volumes:
+  postgres_data:
+
+networks:
+  codepath_network:
+    driver: bridge

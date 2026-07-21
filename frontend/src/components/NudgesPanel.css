@@ -1,0 +1,97 @@
+.nudges-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 300px;
+}
+
+.nudge {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #667eea;
+  animation: slideIn 0.3s ease;
+}
+
+.nudge-completed_n_problems {
+  border-left-color: #10b981;
+}
+
+.nudge-topic_completed {
+  border-left-color: #f59e0b;
+}
+
+.nudge-inactivity {
+  border-left-color: #3b82f6;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.nudge-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.nudge-header h3 {
+  font-size: 16px;
+  color: #1f2937;
+  margin: 0;
+  flex: 1;
+}
+
+.nudge-header svg {
+  color: #667eea;
+  flex-shrink: 0;
+}
+
+.nudge-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #d1d5db;
+  transition: color 0.2s;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.nudge-close:hover {
+  color: #9ca3af;
+}
+
+.nudge-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .nudges-panel {
+    min-width: auto;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    left: 20px;
+    max-width: none;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 50;
+  }
+
+  .nudge {
+    margin: 0;
+  }
+}
